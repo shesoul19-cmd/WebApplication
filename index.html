@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She&Soul - Empowering Women's Health</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF7FC; /* A very light, warm neutral */
+            color: #5C3D5A; 
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-gradient {
+            background-color: #fdf6ff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- Animated 3D Shapes --- */
+        .shape-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .shape-blob {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(40px);
+            will-change: transform;
+        }
+        .shape-blob.one {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            background-color: rgba(210, 180, 222, 0.4); /* Lavender */
+            animation: move-blob-1 25s infinite alternate ease-in-out;
+        }
+        .shape-blob.two {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            right: -150px;
+            background-color: rgba(245, 166, 231, 0.4); /* Pink */
+            animation: move-blob-2 30s infinite alternate ease-in-out;
+        }
+        .shape-blob.three {
+            width: 350px;
+            height: 350px;
+            bottom: 50px;
+            left: 20%;
+            background-color: rgba(160, 196, 255, 0.4); /* Light Blue */
+            animation: move-blob-3 20s infinite alternate ease-in-out;
+        }
+        @keyframes move-blob-1 {
+            from { transform: translate(0, 0) rotate(0deg) scale(1.2); }
+            to { transform: translate(100px, 50px) rotate(180deg) scale(1); }
+        }
+        @keyframes move-blob-2 {
+            from { transform: translate(0, 0) rotate(0deg) scale(1); }
+            to { transform: translate(-80px, -60px) rotate(-200deg) scale(1.3); }
+        }
+        @keyframes move-blob-3 {
+            from { transform: translate(0, 0) rotate(0deg) scale(0.9); }
+            to { transform: translate(50px, -100px) rotate(90deg) scale(1.1); }
+        }
+        
+        #home > .container {
+            position: relative;
+            z-index: 2;
+        }
+        .logo-text {
+            background: linear-gradient(to right, #f5a6e7, #d18bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(209, 139, 255, 0.7);
+            transition: text-shadow 0.3s ease;
+        }
+        .logo-text:hover {
+            text-shadow: 0 0 20px rgba(209, 139, 255, 0.9);
+        }
+        .cta-button-primary {
+            background-image: linear-gradient(to right, #f5a6e7, #d18bff);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .cta-button-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(214, 95, 154, 0.4);
+        }
+        .form-input {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #D65F9A;
+            box-shadow: 0 0 0 3px rgba(214, 95, 154, 0.2);
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #f5a6e7, #d18bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #7a5f78;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+        
+        /* --- Flip Card Styles --- */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 380px;
+            perspective: 1500px; /* Increased perspective */
+            margin: 0 auto;
+            transition: transform 0.4s ease;
+        }
+        .flip-card:hover {
+            transform: scale(1.05); /* Pop out effect */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1); /* Smoother animation curve */
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 35px rgba(189, 175, 205, 0.2); /* Softer shadow */
+            border-radius: 1.25rem;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card:focus-within .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .team-card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .team-card-back {
+            background-image: linear-gradient(to top right, #fdf4ff, #fce7f3);
+            color: #5C3D5A;
+            transform: rotateY(180deg);
+        }
+        .ps-card-front {
+            background-image: linear-gradient(135deg, #ffffff 0%, #fdf9ff 100%);
+            border: 1px solid rgba(233, 213, 255, 0.7);
+        }
+        .ps-card-front svg {
+            filter: drop-shadow(0 4px 8px rgba(156, 137, 184, 0.2));
+            transition: transform 0.3s ease;
+        }
+        .flip-card:hover .ps-card-front svg {
+            transform: scale(1.1);
+        }
+        .ps-card-back {
+            background-image: linear-gradient(135deg, #f5a6e7, #d18bff);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .ps-card-back h3, .ps-card-back p {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #FFF7FC;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(214, 95, 154, 0.2);
+            border-top-color: #D65F9A;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        body.loaded #preloader {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Preloader --><div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header --><header id="header" class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-playfair logo-text">She<span style="background: none; -webkit-text-fill-color: #000000; text-shadow: none;">&</span>Soul</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-gray-600 hover:text-[#D65F9A] transition">Home</a>
+                <a href="#why-us" class="text-gray-600 hover:text-[#D65F9A] transition">Why Us</a>
+                <a href="#about" class="text-gray-600 hover:text-[#D65F9A] transition">Features</a>
+                <a href="#team" class="text-gray-600 hover:text-[#D65F9A] transition">Team</a>
+                <a href="#wellness" class="text-gray-600 hover:text-[#D65F9A] transition">Wellness</a>
+                <a href="#contact" class="text-gray-600 hover:text-[#D65F9A] transition">Contact Us</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i data-lucide="menu" class="h-6 w-6 text-[#8D5B8A]"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu --><div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#home" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Home</a>
+            <a href="#why-us" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Why Us</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Features</a>
+            <a href="#team" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Team</a>
+            <a href="#wellness" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Wellness</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:text-[#D65F9A]">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section --><section id="home" class="hero-gradient pt-24 md:pt-32 pb-12">
+            <div class="shape-container">
+                <div class="shape-blob one"></div>
+                <div class="shape-blob two"></div>
+                <div class="shape-blob three"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center container mx-auto px-6 text-center">
+                <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                    <h1 class="text-4xl md:text-8xl font-bold leading-tight"><span style="color: #C38CFF;">Empowering</span> <span style="color: #000000;">your health journey.</span></h1>
+                    <p class="mt-8 text-lg text-[#000000] max-w-2xl mx-auto">
+                        She&Soul helps you understand, track, and care for your health — mind, body, and soul. Your personal wellness companion is coming soon.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="#join" class="cta-button-primary w-full sm:w-auto py-3 px-8 rounded-full font-semibold text-lg">Join the Waitlist</a>
+                        <a href="#ambassador" class="cta-button-primary w-full sm:w-auto py-3 px-8 rounded-full font-semibold text-lg">Become a Campus Ambassador</a>
+                    </div>
+                </div>
+                <div id="hero-image-container" class="mt-12" data-aos="fade-up" data-aos-delay="200">
+                  <video id="hero-image" src="/First Screen .mp4" autoplay loop muted playsinline class="mx-auto rounded-t-2xl shadow-2xl max-w-xl w-full">
+   Your browser does not support the video tag.
+</video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Us Section (Problem/Solution) --><section id="why-us" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="section-title"><span style="color: #000000; -webkit-text-fill-color: initial; background: none;">Why</span> She&Soul?</h2>
+                    <p class="section-subtitle">
+                        We're not just another app. We're a comprehensive health partner, turning common problems into powerful solutions.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front ps-card-front">
+                                <i data-lucide="search-slash" class="w-16 h-16 text-rose-500 mb-4"></i>
+                                <h3 class="text-xl font-bold text-[#8D5B8A]">The Problem</h3>
+                                <p class="mt-2 text-lg">Fragmented Health Info</p>
+                            </div>
+                            <div class="flip-card-back ps-card-back">
+                                <h3 class="text-xl font-bold">The Solution</h3>
+                                <p class="mt-2">A centralized wellness hub combining cycle tracking, risk assessment, and curated content in one place.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front ps-card-front">
+                                <i data-lucide="user-x" class="w-16 h-16 text-purple-500 mb-4"></i>
+                                <h3 class="text-xl font-bold text-[#8D5B8A]">The Problem</h3>
+                                <p class="mt-2 text-lg">Feeling Alone</p>
+                            </div>
+                            <div class="flip-card-back ps-card-back">
+                                <h3 class="text-xl font-bold">The Solution</h3>
+                                <p class="mt-2">A supportive community, plus partner and parental dashboards to foster shared understanding and care.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front ps-card-front">
+                                <i data-lucide="box-select" class="w-16 h-16 text-pink-500 mb-4"></i>
+                                <h3 class="text-xl font-bold text-[#8D5B8A]">The Problem</h3>
+                                <p class="mt-2 text-lg">One-Size-Fits-All Advice</p>
+                            </div>
+                            <div class="flip-card-back ps-card-back">
+                                <h3 class="text-xl font-bold">The Solution</h3>
+                                <p class="mt-2">AI-powered insights that provide personalized diet, workout, and wellness recommendations.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Card 4 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="400">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front ps-card-front">
+                                <i data-lucide="shield-alert" class="w-16 h-16 text-indigo-500 mb-4"></i>
+                                <h3 class="text-xl font-bold text-[#8D5B8A]">The Problem</h3>
+                                <p class="mt-2 text-lg">Reactive Healthcare</p>
+                            </div>
+                            <div class="flip-card-back ps-card-back">
+                                <h3 class="text-xl font-bold">The Solution</h3>
+                                <p class="mt-2">Proactive health tracking and teleconsultation for early awareness and timely professional guidance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About/Features Section --><section id="about" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="section-title">Our Features</h2>
+                    <p class="section-subtitle">
+                        She&Soul was born from a desire to create a safe, supportive space for women to take control of their health with confidence and clarity.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="bg-white/50 backdrop-blur-sm p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-violet-200 inline-flex p-4 rounded-full mb-4"><i data-lucide="calendar-heart" class="h-8 w-8 text-rose-600"></i></div>
+                        <h3 class="text-xl font-semibold text-[#000000] mb-2">Cycle Tracking</h3>
+                        <p class="text-[#000000]">Intelligently track your menstrual cycle and predict ovulation with precision.</p>
+                    </div>
+                    <div class="bg-white/50 backdrop-blur-sm p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-violet-200 inline-flex p-4 rounded-full mb-4"><i data-lucide="activity" class="h-8 w-8 text-purple-600"></i></div>
+                        <h3 class="text-xl font-semibold text-[#000000] mb-2">PCOS Awareness</h3>
+                        <p class="text-[#000000]">Assess your risk for PCOS/PCOD and get access to educational resources.</p>
+                    </div>
+                    <div class="bg-white/50 backdrop-blur-sm p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                        <div class="bg-violet-200 inline-flex p-4 rounded-full mb-4"><i data-lucide="heart-pulse" class="h-8 w-8 text-pink-600"></i></div>
+                        <h3 class="text-xl font-semibold text-[#000000] mb-2">Breast Health</h3>
+                        <p class="text-[#000000]">Learn guided self-assessment techniques for early breast cancer detection.</p>
+                    </div>
+                    <div class="bg-white/50 backdrop-blur-sm p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                        <div class="bg-violet-200 inline-flex p-4 rounded-full mb-4"><i data-lucide="sparkles" class="h-8 w-8 text-violet-600"></i></div>
+                        <h3 class="text-xl font-semibold text-[#000000] mb-2">Wellness & Community</h3>
+                        <p class="text-[#000000]">Connect with a supportive community and access curated wellness content.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Community Trust Section --><section class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <img src="/Community.jpeg" alt="A diverse group of happy women" class="rounded-2xl shadow-xl w-full">
+                    </div>
+                    <div class="text-center lg:text-left" data-aos="fade-left">
+                        <h2 class="text-3xl md:text-4xl font-bold text-[#5C3D5A] leading-tight">Join a Thriving Community</h2>
+                        <p class="mt-4 text-2xl font-semibold text-[#5C3D5A]">
+                            of <span class="font-bold" style="background: linear-gradient(to right, #f5a6e7, #d18bff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent;">1000+</span> trusted women.
+                        </p>
+                        <p class="mt-6 text-lg text-gray-600 max-w-lg mx-auto lg:mx-0">You're not alone on your health journey. Connect with others, share experiences, and find support in a safe, empowering space built for women, by women.</p>
+                        <div class="mt-8 flex justify-center lg:justify-start space-x-6">
+                            <a href="https://www.instagram.com/sheandsoul.app" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#D65F9A] transition-transform hover:scale-110">
+                                <i data-lucide="instagram" class="w-8 h-8"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/company/she-soul/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#D65F9A] transition-transform hover:scale-110">
+                                <i data-lucide="linkedin" class="w-8 h-8"></i>
+                            </a>
+                            <a href="https://whatsapp.com/channel/0029Vb6jEaPJJhzSio2Kib0l" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#D65F9A] transition-transform hover:scale-110">
+                                 <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.58 2 2.15 6.43 2.15 11.89c0 1.77.46 3.45 1.32 4.95L2 22l5.3-1.44c1.45.78 3.08 1.21 4.79 1.21 5.46 0 9.89-4.43 9.89-9.88 0-5.46-4.43-9.88-9.9-9.88zm3.23 12.8c-.23.63-.88 1.12-1.52 1.25-.48.1-1.03.1-1.56-.04-.43-.09-.85-.24-1.24-.45-.75-.4-1.4-1-1.93-1.7-.53-.7-1-1.5-1.35-2.38-.34-.88-.5-1.8-.48-2.78.02-.98.22-1.8.6-2.5.38-.7.9-1.2 1.54-1.5.3-.15.65-.22 1-.22.35 0 .68.07.97.22.29.15.53.38.7.67.18.29.28.6.3.93.02.33-.01.65-.09.95-.08.3-.2.58-.37.84-.17.26-.37.5-.6.72-.23.22-.48.43-.72.63-.24.2-.42.36-.52.46-.1.1-.15.2-.15.28 0 .08.02.16.07.23.05.07.12.14.2.2.17.15.37.3.58.46.22.16.45.33.7.5.25.17.5.33.77.5.27.17.52.3.75.4.1.05.2.08.3.1.28.08.57.12.87.12.3 0 .58-.04.85-.12.27-.08.5-.2.7-.37.2-.17.35-.38.45-.62.1-.24.15-.48.15-.72 0-.23-.04-.46-.12-.68-.08-.22-.2-.43-.37-.62-.17-.19-.36-.37-.58-.52-.22-.15-.45-.28-.7-.4-.25-.12-.5-.2-.76-.24-.26-.04-.5-.03-.7.01-.2.04-.38.1-.53.18-.15.08-.28.18-.38.28-.1.1-.18.2-.23.3-.05.1-.08.2-.08.3 0 .1.02.18.05.25.03.07.08.14.13.2.1.12.23.25.38.4.15.15.32.3.5.44s.35.26.5.36c.16.1.3.18.44.24.04.02.08.03.12.03.08 0 .18-.03.28-.08.1-.05.18-.1.25-.15s.13-.1.2-.14.12-.08.17-.11a.48.48 0 0 1 .3.05c.08.04.15.08.23.14.07.05.14.1.2.14.07.05.13.1.18.14z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section --><section id="team" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="section-title">Meet Our Team</h2>
+                    <p class="section-subtitle">
+                        We are a passionate team of creators, thinkers, and innovators dedicated to women's health.
+                    </p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center" data-aos="fade-up">
+                    
+                    <!-- Team Member 1 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front team-card-front">
+                                <img src="/Angel-xmJ1JlQH.jpg" alt="Team member photo">
+                            </div>
+                            <div class="flip-card-back team-card-back">
+                                <h3 class="text-xl font-bold text-[#000000]">Angel Kapoor</h3>
+                                <p class="text-[#D65F9A] font-High">Founder & CEO</p>
+                                <p class="mt-2 text-[#5C3D5A] text-sm max-w-xs mx-auto">Driven by her own health journey, Angel founded She&Soul to empower women everywhere.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Member 2 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front team-card-front">
+                                <img src="/Ujjwal-cpDGUnW1.png" alt="Team member photo">
+                            </div>
+                            <div class="flip-card-back team-card-back">
+                               <h3 class="text-xl font-bold text-[#000000]">Ujjwal Kumar Singh</h3>
+                                <p class="text-[#D65F9A] font-High">Co-Founder,CMO</p>
+                                <p class="mt-2 text-[#5C3D5A] text-sm max-w-xs mx-auto">Ujjwal brings the She&Soul vision to life with his expertise in marketing and design.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 --><div class="flip-card" tabindex="0" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front team-card-front">
+                               <img src="/image.png" alt="Team member photo">
+                            </div>
+                            <div class="flip-card-back team-card-back">
+                               <h3 class="text-xl font-bold text-[#000000]">Nitish Kumar</h3>
+                                <p class="text-[#D65F9A] font-High">Lead Developer</p>
+                                <p class="mt-2 text-[#5C3D5A] text-sm max-w-xs mx-auto">Nitish brings the She&Soul vision to life with her expertise in Development.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Health & Wellness Section --><section id="wellness" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="section-title">Health & Wellness Hub<h3>
+                    <p class="section-subtitle">
+                        Curated articles, tips, and stories to support your well-being. Knowledge is power.
+                    </p>
+                </div>
+                <div class="flex justify-center mb-10" data-aos="fade-up">
+                    <div id="wellness-tabs" class="flex space-x-2 md:space-x-4 bg-gray-100 p-2 rounded-full">
+                        <button class="wellness-tab active" data-filter="all">All</button>
+                        <button class="wellness-tab" data-filter="articles">Articles</button>
+                        <button class="wellness-tab" data-filter="videos">Videos</button>
+                        <button class="wellness-tab" data-filter="tips">Wellness Tips</button>
+                    </div>
+                    <style>
+                        .wellness-tab {
+                            padding: 0.5rem 1.5rem;
+                            border-radius: 9999px;
+                            font-weight: 500;
+                            color: #5C3D5A;
+                            transition: all 0.3s ease;
+                            border: 1px solid transparent;
+                        }
+                        .wellness-tab.active, .wellness-tab:hover {
+                            background-color: white;
+                            color: #D65F9A;
+                            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+                            border-color: #FCE7F3;
+                        }
+                    </style>
+                </div>
+                <div id="wellness-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up">
+                    <!-- Article Item --><div class="wellness-item articles">
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                            <img src="https://placehold.co/600x400/FBCFE8/8D5B8A?text=Article" alt="Article thumbnail" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <p class="text-sm text-pink-500 font-medium">Articles</p>
+                                <h3 class="text-xl font-semibold text-[#8D5B8A] mt-2 mb-3">Understanding Your Menstrual Cycle</h3>
+                                <p class="text-[#5C3D5A] text-sm mb-4">A deep dive into the four phases of your cycle and what they mean for your body.</p>
+                                <a href="#" class="font-semibold text-[#D65F9A] group-hover:underline">Read More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video Item --><div class="wellness-item videos">
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                            <div class="relative">
+                                <img src="https://placehold.co/600x400/E9D5FF/8D5B8A?text=Video" alt="Video thumbnail" class="w-full h-48 object-cover">
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                    <i data-lucide="play-circle" class="h-16 w-16 text-white/80"></i>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-sm text-purple-500 font-medium">Videos</p>
+                                <h3 class="text-xl font-semibold text-[#8D5B8A] mt-2 mb-3">Guided Breast Self-Exam</h3>
+                                <p class="text-[#5C3D5A] text-sm mb-4">Follow along with this step-by-step video guide for your monthly check-in.</p>
+                                <a href="#" class="font-semibold text-[#D65F9A] group-hover:underline">Watch Now &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tip Item --><div class="wellness-item tips">
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                            <img src="https://placehold.co/600x400/FED7E2/8D5B8A?text=Wellness+Tip" alt="Wellness tip thumbnail" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <p class="text-sm text-rose-500 font-medium">Wellness Tips</p>
+                                <h3 class="text-xl font-semibold text-[#8D5B8A] mt-2 mb-3">5 Foods to Ease Period Cramps</h3>
+                                <p class="text-[#5C3D5A] text-sm mb-4">Discover natural ways to find relief during your period through nutrition.</p>
+                                <a href="#" class="font-semibold text-[#D65F9A] group-hover:underline">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="wellness-item articles">
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                            <img src="https://placehold.co/600x400/F5D0FE/8D5B8A?text=Article" alt="Article thumbnail" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <p class="text-sm text-pink-500 font-medium">Articles</p>
+                                <h3 class="text-xl font-semibold text-[#8D5B8A] mt-2 mb-3">PCOS: Separating Fact from Fiction</h3>
+                                <p class="text-[#5C3D5A] text-sm mb-4">Debunking common myths about Polycystic Ovary Syndrome.</p>
+                                <a href="#" class="font-semibold text-[#D65F9A] group-hover:underline">Read More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Waitlist Section --><section id="join" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg" data-aos="fade-up">
+                        <div class="text-center">
+                            <h2 class="section-title"><span style="color: #000000; -webkit-text-fill-color: initial; background: none;">Join the</span> Waitlist</h2>
+                            <p class="section-subtitle">Get early access and be the first to know when we launch!</p>
+                        </div>
+                        <form id="waitlist-form">
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="wl-name" class="font-medium text-[#000000]">Name</label>
+                                    <input type="text" id="wl-name" name="name" class="form-input mt-2" placeholder="Your Name" required>
+                                </div>
+                                <div>
+                                    <label for="wl-email" class="font-medium text-[#000000]">Email Address</label>
+                                    <input type="email" id="wl-email" name="email" class="form-input mt-2" placeholder="you@example.com" required>
+                                </div>
+                                <button type="submit" class="w-full cta-button-primary py-3 px-8 rounded-full font-semibold text-lg">Join Now</button>
+                            </div>
+                        </form>
+                        <div id="waitlist-thanks" class="hidden text-center bg-green-50 p-6 rounded-lg">
+                            <h4 class="text-xl font-semibold text-green-800">Thank you!</h4>
+                            <p class="text-green-700 mt-2">You're on the list! We'll be in touch soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Campus Ambassador Section --><section id="ambassador" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg" data-aos="fade-up">
+                        <div class="text-center">
+                            <h2 class="section-title"><span style="color: #000000; -webkit-text-fill-color: initial; background: none;">Become a</span> Campus Ambassador</h2>
+                            <p class="section-subtitle">Represent She&Soul at your college and empower your peers.</p>
+                        </div>
+                        <form id="ambassador-form">
+                           <div class="space-y-6">
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="ca-name" class="font-medium text-[#000000]">Name</label>
+                                        <input type="text" id="ca-name" class="form-input mt-2" placeholder="Your Name" required>
+                                    </div>
+                                    <div>
+                                        <label for="ca-college" class="font-medium text-[#000000]">College/University</label>
+                                        <input type="text" id="ca-college" class="form-input mt-2" placeholder="Your College" required>
+                                    </div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                     <div>
+                                        <label for="ca-year" class="font-medium text-[#000000]">Year of Study</label>
+                                        <input type="text" id="ca-year" class="form-input mt-2" placeholder="e.g., 2nd Year" required>
+                                    </div>
+                                    <div>
+                                        <label for="ca-email" class="font-medium text-[#000000]">Email Address</label>
+                                        <input type="email" id="ca-email" class="form-input mt-2" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="ca-reason" class="font-medium text-[#000000]">Why do you want to join She&Soul?</label>
+                                    <textarea id="ca-reason" rows="4" class="form-input mt-2" placeholder="Share your passion for women's health..." required></textarea>
+                                </div>
+                                <div>
+                                    <label for="ca-experience" class="font-medium text-[#000000]">Tell us about any relevant experience. (Optional)</label>
+                                    <textarea id="ca-experience" rows="4" class="form-input mt-2" placeholder="Any leadership roles, event management, or marketing experience?"></textarea>
+                                </div>
+                                <div>
+                                    <label for="ca-resume" class="font-medium text-[#000000]">Upload your Resume (Optional)</label>
+                                    <input type="file" id="ca-resume" class="form-input mt-2 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100 cursor-pointer">
+                                </div>
+                                <button type="submit" class="w-full cta-button-primary py-3 px-8 rounded-full font-semibold text-lg">Apply Now</button>
+                            </div>
+                        </form>
+                         <div id="ambassador-thanks" class="hidden text-center bg-green-50 p-6 rounded-lg">
+                            <h4 class="text-xl font-semibold text-green-800">Thank you for applying!</h4>
+                            <p class="text-green-700 mt-2">We're excited to review your application and will be in touch.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section --><section id="contact" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg" data-aos="fade-up">
+                        <div class="text-center">
+                            <h2 class="section-title">Contact Us</h2>
+                            <p class="section-subtitle">Have a question or want to get in touch? We'd love to hear from you.</p>
+                        </div>
+                        <form id="contact-form">
+                            <div class="space-y-6">
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contact-name" class="font-medium text-[#000000]">Name</label>
+                                        <input type="text" id="contact-name" class="form-input mt-2" placeholder="Your Name" required>
+                                    </div>
+                                    <div>
+                                        <label for="contact-email" class="font-medium text-[#000000]">Email Address</label>
+                                        <input type="email" id="contact-email" class="form-input mt-2" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="contact-subject" class="font-medium text-[#000000]">Subject</label>
+                                    <input type="text" id="contact-subject" class="form-input mt-2" placeholder="How can we help?" required>
+                                    <p class="text-sm text-red-500 mt-1 hidden" id="subject-error">Subject is required.</p>
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="font-medium text-[#000000]">Message</label>
+                                    <textarea id="contact-message" rows="5" class="form-input mt-2" placeholder="Your message..." required></textarea>
+                                </div>
+                                <button type="submit" class="w-full cta-button-primary py-3 px-8 rounded-full font-semibold text-lg">Send Message</button>
+                            </div>
+                        </form>
+                         <div id="contact-thanks" class="hidden text-center bg-green-50 p-6 rounded-lg">
+                            <h4 class="text-xl font-semibold text-green-800">Thank you for your message!</h4>
+                            <p class="text-green-700 mt-2">We'll get back to you as soon as possible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </main>
+
+        <!-- Footer --><footer class="bg-purple-100/50 relative z-10">
+            <div class="container mx-auto px-6 py-16">
+                 <div class="grid md:grid-cols-3 gap-12">
+                    <div class="md:col-span-1">
+                        <a href="#" class="text-3xl font-bold font-playfair logo-text">She<span style="background: none; -webkit-text-fill-color: #000000; text-shadow: none;">&</span>Soul</a>
+                        <p class="mt-4 text-[#5C3D5A] max-w-sm">Empowering women to understand, track, and care for their health — mind, body, and soul.</p>
+                    </div>
+                     <div class="grid grid-cols-2 md:col-span-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-[#8D5B8A] tracking-wider uppercase">Navigate</h4>
+                            <ul class="mt-4 space-y-3">
+                                <li><a href="#about" class="text-gray-600 hover:text-[#D65F9A]">About Us</a></li>
+                                <li><a href="#wellness" class="text-gray-600 hover:text-[#D65F9A]">Blog</a></li>
+                                <li><a href="#team" class="text-gray-600 hover:text-[#D65F9A]">Our Team</a></li>
+                                <li><a href="#contact" class="text-gray-600 hover:text-[#D65F9A]">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-[#8D5B8A] tracking-wider uppercase">Stay Updated</h4>
+                             <form class="mt-4 flex">
+                                <input type="email" placeholder="Enter your email" class="form-input rounded-r-none">
+                                <button class="text-white px-4 rounded-r-lg font-semibold transition-opacity" style="background-image: linear-gradient(to right, #f5a6e7, #d18bff); hover:opacity 0.9;">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-purple-200/60 pt-8 text-center text-sm text-gray-500">
+                    <p>&copy; 2024 She&Soul. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // --- Preloader ---
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+
+        // AOS Initialization
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Form Submissions
+        document.getElementById('waitlist-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('waitlist-thanks').classList.remove('hidden');
+        });
+        document.getElementById('ambassador-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('ambassador-thanks').classList.remove('hidden');
+        });
+        document.getElementById('contact-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('contact-thanks').classList.remove('hidden');
+        });
+        
+        // Wellness Section Filtering Logic
+        const wellnessTabs = document.querySelectorAll('.wellness-tab');
+        const wellnessItems = document.querySelectorAll('.wellness-item');
+
+        wellnessTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                wellnessTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const filter = tab.dataset.filter;
+                wellnessItems.forEach(item => {
+                    item.style.display = 'none';
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.animation = 'fadeIn 0.5s';
+                        item.style.display = 'block';
+                    }
+                });
+            });
+        });
+        
+        const fadeInStyle = document.createElement('style');
+        fadeInStyle.innerHTML = `@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }`;
+        document.head.appendChild(fadeInStyle);
+
+        // Hero Image Parallax
+        window.addEventListener('scroll', () => {
+            const heroImage = document.getElementById('hero-image');
+            if(heroImage) {
+                 const scrollPosition = window.pageYOffset;
+                 heroImage.style.transform = `translateY(${scrollPosition * 0.2}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
